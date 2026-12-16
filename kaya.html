@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAYA - Home Workout | 100% FREE</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins','Hind Siliguri',sans-serif}
+body{background:#F6F7FB;max-width:480px;margin:auto;padding-bottom:90px}
+body.bn{font-family:'Hind Siliguri',sans-serif}
+.top{padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:800}.logo img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #2D5BFF}.logo span{color:#2D5BFF}
+.lang{display:flex;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #ddd}.lang button{border:none;padding:6px 12px;background:#fff;cursor:pointer;font-weight:700}.lang button.active{background:#2D5BFF;color:#fff}
+.free{background:#00C853;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700}
+.banner{margin:16px;border-radius:20px;overflow:hidden;position:relative;height:230px}
+.banner img{width:100%;height:100%;object-fit:cover}
+.banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.1));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
+.banner-overlay button{background:#FFC107;border:none;padding:10px 20px;border-radius:25px;font-weight:700;width:fit-content;cursor:pointer}
+.streak{display:flex;gap:10px;margin:0 16px}.streak div{flex:1;background:#fff;border-radius:14px;padding:12px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px}
+.card{background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card img{width:100%;height:110px;object-fit:cover}
+.card-body{padding:10px}.card-body h4{font-size:14px}.card-body p{font-size:11px;color:#777}
+.tag{font-size:10px;background:#E8F0FF;color:#2D5BFF;padding:3px 8px;border-radius:10px;font-weight:600}.tag.green{background:#E6F9ED;color:#00A651}
+.btn{width:calc(100% - 32px);margin:12px 16px;background:#2D5BFF;color:#fff;border:none;padding:14px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer}
+.hidden{display:none!important}
+.player{text-align:center;padding:16px}
+.player-img-wrap{position:relative;overflow:hidden;border-radius:20px;background:#fff}
+.player-img-wrap img{width:100%;height:280px;object-fit:cover;animation:gifMove 1.2s ease-in-out infinite}
+@keyframes gifMove{0%{transform:scale(1) translateY(0)}50%{transform:scale(1.05) translateY(-8px)}100%{transform:scale(1) translateY(0)}}
+.ex-img{animation:gifMove 1.2s ease-in-out infinite}
+.timer{width:150px;height:150px;border:8px solid #2D5BFF;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto;font-size:32px;font-weight:800}
+.controls{display:flex;gap:10px;justify-content:center;margin:16px}.controls button{padding:12px 18px;border-radius:12px;border:1px solid #ddd;background:#fff;font-weight:600;cursor:pointer}.controls button.primary{background:#2D5BFF;color:#fff;border:none}
+.ex-list{padding:0 16px}.ex-item{display:flex;gap:12px;background:#fff;padding:10px;border-radius:14px;margin-bottom:10px;align-items:center}.ex-item img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.how-box{background:#FFF8E1;border:1px solid #FFE082;padding:12px;border-radius:12px;text-align:left;margin:12px 0;font-size:13px;line-height:1.7}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}.bottom div{text-align:center;font-size:11px;color:#888;cursor:pointer}.bottom div.active{color:#2D5BFF;font-weight:700}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0}
+.progress-bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 16px}.progress-bar div{height:100%;background:#2D5BFF}
+</style>
+</head>
+<body>
+<div id="homePage">
+<div class="top"><div class="logo"><img src="https://files.catbox.moe/s04s24.jpg">KAYA<span>.</span></div><div class="lang"><button id="btnEn" class="active" onclick="setLang('en')">EN</button><button id="btnBn" onclick="setLang('bn')">বাংলা</button></div></div>
+<div class="banner"><img src="https://files.catbox.moe/s04s24.jpg"><div class="banner-overlay"><h2 id="bannerTitle">30 Days Challenge<br>Full Body Workout</h2><p id="bannerSub">Build muscle, lose weight at home. No equipment.</p><button id="bannerBtn" onclick="openWorkout(0)">START NOW →</button></div></div>
+<div class="streak"><div>🔥 <b>7 <span data-t="days">Days</span></b><br><small data-t="streak">Streak</small></div><div>💪 <b>12</b><br><small data-t="workouts">Workouts</small></div><div>🔥 <b>245</b><br><small>Kcal</small></div></div>
+<div style="padding:16px 16px 0"><h3 data-t="allWorkouts">All Workouts - All FREE</h3></div>
+<div class="grid" id="workoutGrid"></div>
+<div style="padding:0 16px"><h3 data-t="bmiTitle">BMI Calculator</h3><div style="background:#fff;padding:14px;border-radius:14px;margin-top:10px"><input id="w" type="number" placeholder="Weight (kg)"><input id="h" type="number" placeholder="Height (cm)"><button class="btn" style="margin:8px 0 0;width:100%" onclick="calcBMI()" data-t="calcBtn">Calculate BMI</button><p id="bmiRes" style="text-align:center;margin-top:8px;font-weight:600"></p></div></div>
+</div>
+<div id="detailPage" class="hidden">
+<div class="top"><span onclick="goHome()" style="cursor:pointer" data-t="back">← Back</span><span class="free">FREE</span></div>
+<div class="player"><img id="detailImg" src="" style="width:100%;height:260px;object-fit:cover;border-radius:20px"><h2 id="detailTitle"></h2><p id="detailMeta" style="color:#777"></p></div>
+<button class="btn" onclick="startPlayer()" data-t="startBtn">▶ START WORKOUT</button>
+<div class="ex-list" id="exList"></div>
+</div>
+<div id="playerPage" class="hidden">
+<div class="top"><span onclick="goHome()" style="cursor:pointer" data-t="close">✕ Close</span><b id="playerCount">1 / 8</b></div>
+<div class="player"><div class="player-img-wrap"><img id="playerImg" src=""></div><h2 id="playerName">Jumping Jacks</h2><p id="playerReps" style="color:#777">30 Sec</p>
+<div class="timer"><span id="timerText">30</span><small style="font-size:12px" data-t="seconds">SECONDS</small></div>
+<div class="progress-bar"><div id="progFill" style="width:10%"></div></div>
+<div class="how-box" id="howBox"></div>
+<div class="controls"><button onclick="prevEx()" data-t="prev">← Prev</button><button class="primary" id="pauseBtn" onclick="togglePause()" data-t="pause">⏸ Pause</button><button onclick="nextEx()" data-t="next">Next →</button></div>
+</div>
+</div>
+<div class="bottom"><div class="active" onclick="goHome()">🏠<br><span data-t="home">Home</span></div><div onclick="goHome()">📋<br><span data-t="plans">Plans</span></div><div onclick="startPlayer()">▶<br><span data-t="workout">Workout</span></div><div onclick="goHome()">📊<br><span data-t="progress">Progress</span></div><div onclick="goHome()">👤<br><span data-t="profile">Profile</span></div></div>
+<script>
+let LANG='en';
+const T={
+en:{days:"Days",streak:"Streak",workouts:"Workouts",allWorkouts:"All Workouts - All FREE",bmiTitle:"BMI Calculator",calcBtn:"Calculate BMI",back:"← Back",startBtn:"▶ START WORKOUT",close:"✕ Close",seconds:"SECONDS",prev:"← Prev",pause:"⏸ Pause",resume:"▶ Resume",next:"Next →",home:"Home",plans:"Plans",workout:"Workout",progress:"Progress",profile:"Profile",bannerTitle:"30 Days Challenge<br>Full Body Workout",bannerSub:"Build muscle, lose weight at home. No equipment.",bannerBtn:"START NOW →",howTitle:"How To Do:",exercises:"Exercises",min:"Min",kcal:"Kcal",sec:"Sec",reps:"Reps"},
+bn:{days:"দিন",streak:"স্ট্রিক",workouts:"ওয়ার্কআউট",allWorkouts:"সব ওয়ার্কআউট - সম্পূর্ণ ফ্রি",bmiTitle:"বিএমআই ক্যালকুলেটর",calcBtn:"বিএমআই হিসাব করুন",back:"← ফিরে যান",startBtn:"▶ ওয়ার্কআউট শুরু করুন",close:"✕ বন্ধ করুন",seconds:"সেকেন্ড",prev:"← আগেরটি",pause:"⏸ বিরতি",resume:"▶ আবার শুরু",next:"পরেরটি →",home:"হোম",plans:"প্ল্যান",workout:"ওয়ার্কআউট",progress:"প্রোগ্রেস",profile:"প্রোফাইল",bannerTitle:"৩০ দিনের চ্যালেঞ্জ<br>ফুল বডি ওয়ার্কআউট",bannerSub:"বাসায় বসে মাংসপেশি বানান, ওজন কমান। কোনো যন্ত্রপাতি লাগবে না।",bannerBtn:"এখনই শুরু করুন →",howTitle:"কীভাবে করবেন:",exercises:"টি ব্যায়াম",min:"মিনিট",kcal:"ক্যালরি",sec:"সেকেন্ড",reps:"বার"},
+};
+const WORKOUT_NAMES={
+"Full Body Workout":{en:"Full Body Workout",bn:"ফুল বডি ওয়ার্কআউট"},
+"Chest Workout":{en:"Chest Workout",bn:"বুকের ওয়ার্কআউট"},
+"Abs - 6 Pack":{en:"Abs - 6 Pack",bn:"পেটের ব্যায়াম - ৬ প্যাক"},
+"Legs Workout":{en:"Legs Workout",bn:"পায়ের ওয়ার্কআউট"},
+"Arms Workout":{en:"Arms Workout",bn:"হাতের ওয়ার্কআউট"},
+"Shoulder & Back":{en:"Shoulder & Back",bn:"কাঁধ ও পিঠ"},
+"Lose Belly Fat":{en:"Lose Belly Fat",bn:"পেটের চর্বি কমান"},
+"Butt - Glutes":{en:"Butt - Glutes",bn:"নিতম্বের ব্যায়াম"},
+"HIIT Fat Burn":{en:"HIIT Fat Burn",bn:"এইচআইআইটি ফ্যাট বার্ন"},
+"Stretching & Yoga":{en:"Stretching & Yoga",bn:"স্ট্রেচিং ও যোগা"},
+"Warm Up":{en:"Warm Up",bn:"ওয়ার্ম আপ"},
+"Lose Weight Challenge":{en:"Lose Weight Challenge",bn:"ওজন কমানোর চ্যালেঞ্জ"},
+};
+const LEVEL={Beginner:{en:"Beginner",bn:"শিক্ষানবিশ"},Intermediate:{en:"Intermediate",bn:"মাঝারি"},Advanced:{en:"Advanced",bn:"অ্যাডভান্সড"},"All Levels":{en:"All Levels",bn:"সবার জন্য"}};
+const L={
+jumping:"https://files.catbox.moe/ngzk87.jpg",pushup:"https://files.catbox.moe/gwva5p.jpg",squat:"https://files.catbox.moe/59m6ze.jpg",plank:"https://files.catbox.moe/bsjj9h.jpg",lunge:"https://files.catbox.moe/whdl25.jpg",mountain:"https://files.catbox.moe/ucfqym.jpg",crunch:"https://files.catbox.moe/ihrzjq.jpg",highknee:"https://files.catbox.moe/5hxl9z.jpg",wide:"https://files.catbox.moe/lrwj13.jpg",diamond:"https://files.catbox.moe/fb0s58.jpg",incline:"https://files.catbox.moe/x6gahh.jpg",decline:"https://files.catbox.moe/dyyinz.jpg",knee:"https://files.catbox.moe/n3ztdb.jpg",fly:"https://files.catbox.moe/uasgvj.jpg",tap:"https://files.catbox.moe/8vk6fj.jpg",cobra:"https://files.catbox.moe/h00qgx.jpg",bicycle:"https://files.catbox.moe/t912cv.jpg",legraise:"https://files.catbox.moe/wkcmul.jpg",sideplank:"https://files.catbox.moe/z4jimg.jpg",russian:"https://files.catbox.moe/yje8mp.jpg",heel:"https://files.catbox.moe/02pfna.jpg",glute:"https://files.catbox.moe/zenu7f.jpg",wallsit:"https://files.catbox.moe/gic77x.jpg",calf:"https://files.catbox.moe/j59mq2.jpg",donkey:"https://files.catbox.moe/8tf5sr.jpg",sideleg:"https://files.catbox.moe/wl4x8b.jpg",jumpsquat:"https://files.catbox.moe/djyptg.jpg",tricep:"https://files.catbox.moe/90wq8v.jpg",armcircle:"https://files.catbox.moe/y686er.jpg",inchworm:"https://files.catbox.moe/q7yz5v.jpg",superman:"https://files.catbox.moe/vhvsq1.jpg",catcow:"https://files.catbox.moe/auiahn.jpg",birddog:"https://files.catbox.moe/2yzr9f.jpg",snowangel:"https://files.catbox.moe/qg8yve.jpg",burpees:"https://files.catbox.moe/oedtvc.jpg",firehydrant:"https://files.catbox.moe/6j43fz.jpg",skater:"https://files.catbox.moe/d1z846.jpg",child:"https://files.catbox.moe/j99d44.jpg",downward:"https://files.catbox.moe/03rt0f.jpg",warrior:"https://files.catbox.moe/1a7y7h.jpg",tree:"https://files.catbox.moe/1t9apn.jpg",
+};
+const HOW={
+"Jumping Jacks":{en:"<b>How To Do:</b><br>1. Stand straight.<br>2. Jump, spread legs and raise arms overhead.<br>3. Jump back to start.",bn:"<b>কীভাবে করবেন:</b><br>১. সোজা হয়ে দাঁড়ান।<br>২. লাফ দিয়ে পা ছড়িয়ে দিন এবং হাত উপরে তুলুন।<br>৩. আবার লাফ দিয়ে আগের জায়গায় ফিরে আসুন।"},
+"Push Ups":{en:"<b>How To Do:</b><br>1. Hands on floor, body straight.<br>2. Lower chest slowly to floor.<br>3. Push up.",bn:"<b>কীভাবে করবেন:</b><br>১. হাত মাটিতে রাখুন, শরীর সোজা রাখুন।<br>২. বুক আস্তে আস্তে মাটির দিকে নামান।<br>৩. হাত দিয়ে ধাক্কা দিয়ে উপরে উঠুন।"},
+"Squats":{en:"<b>How To Do:</b><br>1. Feet shoulder width apart.<br>2. Sit back like a chair, knees behind toes.<br>3. Stand up.",bn:"<b>কীভাবে করবেন:</b><br>১. পা কাঁধ সমান ছড়িয়ে দাঁড়ান।<br>২. চেয়ারে বসার মতো নিচে বসুন।<br>৩. উঠে দাঁড়ান।"},
+"Plank":{en:"<b>How To Do:</b><br>1. On elbows, body straight.<br>2. Tighten core.<br>3. Do not drop hips. Hold 30 seconds.",bn:"<b>কীভাবে করবেন:</b><br>১. কনুই মাটিতে রাখুন, শরীর একদম সোজা।<br>২. পেট শক্ত করে ধরে রাখুন।<br>৩. কোমর নিচে ফেলবেন না, ৩০ সেকেন্ড ধরে রাখুন।"},
+"Lunges":{en:"<b>How To Do:</b><br>1. Step one leg forward.<br>2. Bend both knees to 90 degrees.<br>3. Push back and switch legs.",bn:"<b>কীভাবে করবেন:</b><br>১. এক পা সামনে বাড়ান।<br>২. দুই হাঁটু ৯০ ডিগ্রি ভাঁজ করুন।<br>৩. পেছনের পা দিয়ে ধাক্কা দিয়ে উঠুন, পা বদলান।"},
+"Mountain Climbers":{en:"<b>How To Do:</b><br>1. In plank position.<br>2. Drive knees to chest one by one, like running.<br>3. Go as fast as you can.",bn:"<b>কীভাবে করবেন:</b><br>১. প্ল্যাঙ্ক পজিশনে যান।<br>২. এক এক করে হাঁটু বুকের দিকে আনুন, দৌড়ানোর মতো।<br>৩. যত দ্রুত পারেন, তত ভালো।"},
+"Crunches":{en:"<b>How To Do:</b><br>1. Lie on back, knees bent.<br>2. Hands behind head or on chest.<br>3. Lift shoulders, squeeze abs, lower.",bn:"<b>কীভাবে করবেন:</b><br>১. পিঠে শুয়ে হাঁটু ভাঁজ করুন।<br>২. হাত মাথার পেছনে বা বুকে রাখুন।<br>৩. কাঁধ উপরে তুলুন, পেটে চাপ দিন, নামুন।"},
+"High Knees":{en:"<b>How To Do:</b><br>1. Stand in place.<br>2. Bring knees up to waist, like running.<br>3. Move arms like running.",bn:"<b>কীভাবে করবেন:</b><br>১. জায়গায় দাঁড়ান।<br>২. এক এক করে হাঁটু কোমর পর্যন্ত তুলুন, দৌড়ানোর মতো।<br>৩. হাতও দৌড়ানোর মতো নাড়ান।"},
+"Wide Push Ups":{en:"<b>How To Do:</b><br>1. Like Push Ups, but hands wider.<br>2. Lower chest, push up. Works outer chest.",bn:"<b>কীভাবে করবেন:</b><br>১. পুশ আপের মতো, কিন্তু হাত আরও বেশি ছড়িয়ে রাখুন।<br>২. বুক নামান, উপরে উঠুন। বুকের পাশে বেশি লাগবে।"},
+"Diamond Push Ups":{en:"<b>How To Do:</b><br>1. Hands together in diamond shape.<br>2. Lower chest, push up. Works triceps.",bn:"<b>কীভাবে করবেন:</b><br>১. দুই হাত একসাথে করে ডায়মন্ড আকৃতি বানান।<br>২. বুক নামান, উপরে উঠুন। ট্রাইসেপে বেশি লাগবে।"},
+"Incline Push Ups":{en:"<b>How To Do:</b><br>1. Hands on chair, feet on floor.<br>2. Lower chest, push up. Easy for beginners.",bn:"<b>কীভাবে করবেন:</b><br>১. হাত চেয়ারে রাখুন, পা মাটিতে।<br>২. বুক নামান, উঠুন। নতুনদের জন্য সহজ।"},
+"Decline Push Ups":{en:"<b>How To Do:</b><br>1. Feet on chair, hands on floor.<br>2. Lower chest, push up. Works upper chest.",bn:"<b>কীভাবে করবেন:</b><br>১. পা চেয়ারে, হাত মাটিতে।<br>২. বুক নামান, উঠুন। উপরের বুকে বেশি লাগবে।"},
+"Knee Push Ups":{en:"<b>How To Do:</b><br>1. Knees on floor, do Push Ups.<br>2. Keep body straight. Easy for beginners.",bn:"<b>কীভাবে করবেন:</b><br>১. হাঁটু মাটিতে রেখে পুশ আপ করুন।<br>২. শরীর সোজা রাখুন। নতুনদের জন্য সহজ।"},
+"Chest Fly Floor":{en:"<b>How To Do:</b><br>1. Lie on back, arms up.<br>2. Open arms to sides, feel chest stretch.<br>3. Bring back up.",bn:"<b>কীভাবে করবেন:</b><br>১. পিঠে শুয়ে হাত দুটি উপরে রাখুন।<br>২. হাত দুটি পাশে খুলুন, বুকে টান লাগবে।<br>৩. আবার উপরে আনুন।"},
+"Plank Shoulder Tap":{en:"<b>How To Do:</b><br>1. Stay in plank.<br>2. Right hand touches left shoulder, then opposite.<br>3. Do not move hips.",bn:"<b>কীভাবে করবেন:</b><br>১. প্ল্যাঙ্কে থাকুন।<br>২. ডান হাত দিয়ে বাম কাঁধ ছুঁয়ে দিন, তারপর উল্টোটা।<br>৩. কোমর নড়বে না।"},
+"Cobra Stretch":{en:"<b>How To Do:</b><br>1. Lie on stomach, hands on floor.<br>2. Lift chest up slowly.<br>3. Hold 30 seconds.",bn:"<b>কীভাবে করবেন:</b><br>১. পেটে শুয়ে হাত মাটিতে রাখুন।<br>২. আস্তে আস্তে বুক উপরে তুলুন।<br>৩. ৩০ সেকেন্ড ধরে রাখুন।"},
+"Bicycle Crunches":{en:"<b>How To Do:</b><br>1. Lie on back, pedal legs like bicycle.<br>2. Right elbow to left knee, then opposite.<br>3. Squeeze abs.",bn:"<b>কীভাবে করবেন:</b><br>১. পিঠে শুয়ে পা সাইকেল চালানোর মতো ঘোরান।<br>২. ডান কনুই দিয়ে বাম হাঁটু ছুঁয়ে দিন, তারপর উল্টোটা।<br>৩. পেটে চাপ দিয়ে করুন।"},
+"Leg Raises":{en:"<b>How To Do:</b><br>1. Lie on back, hands at sides.<br>2. Lift both straight legs up.<br>3. Lower slowly, do not touch floor.",bn:"<b>কীভাবে করবেন:</b><br>১. পিঠে শুয়ে হাত পাশে রাখুন।<br>২. দুই পা সোজা উপরে তুলুন।<br>৩. আস্তে আস্তে নামান, মাটিতে লাগাবেন না।"},
+"Side Plank":{en:"<b>How To Do:</b><br>1. Lie on one side, on elbow.<br>2. Keep body straight, hips up.<br>3. Hold 30 seconds, switch side.",bn:"<b>কীভাবে করবেন:</b><br>১. এক পাশে কাত হয়ে কনুইতে ভর দিন।<br>২. শরীর সোজা রাখুন, কোমর উপরে।<br>৩. ৩০ সেকেন্ড ধরে রাখুন, পাশ বদলান।"},
+"Russian Twist":{en:"<b>How To Do:</b><br>1. Sit, knees slightly bent, feet up.<br>2. Twist body left and right.<br>3. Works side abs.",bn:"<b>কীভাবে করবেন:</b><br>১. মাটিতে বসে হাঁটু হালকা ভাঁজ করুন, পা উপরে।<br>২. শরীর ডান-বামে ঘোরান।<br>৩. পেটের পাশে লাগবে।"},
+"Heel Touch":{en:"<b>How To Do:</b><br>1. Lie on back, knees bent.<br>2. Right hand touches right heel, then left.<br>3. Keep shoulders slightly up.",bn:"<b>কীভাবে করবেন:</b><br>১. পিঠে শুয়ে হাঁটু ভাঁজ করুন।<br>২. ডান হাত দিয়ে ডান গোড়ালি ছুঁয়ে দিন, তারপর বাম।<br>৩. কাঁধ হালকা উপরে রাখুন।"},
+"Glute Bridge":{en:"<b>How To Do:</b><br>1. Lie on back, knees bent, feet on floor.<br>2. Lift hips up, squeeze glutes.<br>3. Hold 2 seconds, lower.",bn:"<b>কীভাবে করবেন:</b><br>১. পিঠে শুয়ে হাঁটু ভাঁজ করুন, পা মাটিতে।<br>২. কোমর উপরে তুলুন, নিতম্বে চাপ দিন।<br>৩. ২ সেকেন্ড ধরে নামুন।"},
+"Wall Sit":{en:"<b>How To Do:</b><br>1. Back against wall.<br>2. Sit like a chair, knees 90 degrees.<br>3. Hold 30 seconds.",bn:"<b>কীভাবে করবেন:</b><br>১. দেয়ালে পিঠ লাগিয়ে দাঁড়ান।<br>২. চেয়ারে বসার মতো বসুন, হাঁটু ৯০ ডিগ্রি।<br>৩. ৩০ সেকেন্ড ধরে রাখুন।"},
+"Calf Raises":{en:"<b>How To Do:</b><br>1. Stand straight.<br>2. Raise heels, stand on toes.<br>3. Lower slowly.",bn:"<b>কীভাবে করবেন:</b><br>১. সোজা হয়ে দাঁড়ান।<br>২. গোড়ালি উপরে তুলুন, পায়ের আঙুলের উপর দাঁড়ান।<br>৩. আস্তে আস্তে নামুন।"},
+"Donkey Kicks":{en:"<b>How To Do:</b><br>1. On hands and knees.<br>2. Kick one leg back and up.<br>3. Switch legs.",bn:"<b>কীভাবে করবেন:</b><br>১. হাত ও হাঁটু মাটিতে রাখুন।<br>২. এক পা পেছনে উপরে লাথি মারার মতো তুলুন।<br>৩. পা বদলান।"},
+"Side Leg Raise":{en:"<b>How To Do:</b><br>1. Lie on one side.<br>2. Lift top leg straight up.<br>3. Lower, switch side.",bn:"<b>কীভাবে করবেন:</b><br>১. এক পাশে কাত হয়ে শুয়ে থাকুন।<br>২. উপরের পা সোজা উপরে তুলুন।<br>৩. নামান, পাশ বদলান।"},
+"Jump Squats":{en:"<b>How To Do:</b><br>1. Do a squat.<br>2. Jump up hard.<br>3. Land softly and squat again.",bn:"<b>কীভাবে করবেন:</b><br>১. স্কোয়াট করুন।<br>২. ওঠার সময় জোরে লাফ দিন।<br>৩. আস্তে করে নেমে আবার স্কোয়াট করুন।"},
+"Tricep Dips":{en:"<b>How To Do:</b><br>1. Hands on chair behind you.<br>2. Lower body, bend elbows.<br>3. Push up. Works back of arms.",bn:"<b>কীভাবে করবেন:</b><br>১. চেয়ারে হাত রেখে বসুন।<br>২. শরীর নিচে নামান, কনুই ভাঁজ করুন।<br>৩. হাত দিয়ে উঠুন। হাতের পেছনে লাগবে।"},
+"Arm Circles":{en:"<b>How To Do:</b><br>1. Stand straight, arms out to sides.<br>2. Make small circles.<br>3. After 30 seconds, reverse direction.",bn:"<b>কীভাবে করবেন:</b><br>১. সোজা হয়ে দাঁড়ান, হাত দুটি পাশে ছড়িয়ে দিন।<br>২. ছোট ছোট বৃত্ত বানান।<br>৩. ৩০ সেকেন্ড পর উল্টো দিকে ঘোরান।"},
+"Inchworm":{en:"<b>How To Do:</b><br>1. Stand straight.<br>2. Bend down, walk hands forward to plank.<br>3. Walk feet back to hands.",bn:"<b>কীভাবে করবেন:</b><br>১. সোজা হয়ে দাঁড়ান।<br>২. নিচে ঝুঁকে হাত দিয়ে সামনে হাঁটুন, প্ল্যাঙ্কে যান।<br>৩. আবার পা দিয়ে হাতের কাছে আসুন।"},
+"Superman":{en:"<b>How To Do:</b><br>1. Lie on stomach, arms forward.<br>2. Lift arms and legs together, like Superman.<br>3. Hold 2 seconds, lower.",bn:"<b>কীভাবে করবেন:</b><br>১. পেটে শুয়ে হাত সামনে রাখুন।<br>২. হাত ও পা একসাথে উপরে তুলুন, সুপারম্যানের মতো।<br>৩. ২ সেকেন্ড ধরে নামুন।"},
+"Cat Cow":{en:"<b>How To Do:</b><br>1. On hands and knees.<br>2. Round back up (Cat), then drop back down and lift head (Cow).<br>3. Do slowly for 30 seconds.",bn:"<b>কীভাবে করবেন:</b><br>১. হাত ও হাঁটু মাটিতে রাখুন।<br>২. পিঠ উপরে তুলুন (বিড়াল), তারপর নিচে নামিয়ে মাথা তুলুন (গরু)।<br>৩. আস্তে আস্তে ৩০ সেকেন্ড করুন।"},
+"Bird Dog":{en:"<b>How To Do:</b><br>1. On hands and knees.<br>2. Extend right arm and left leg straight.<br>3. Then opposite arm and leg.",bn:"<b>কীভাবে করবেন:</b><br>১. হাত ও হাঁটু মাটিতে রাখুন।<br>২. ডান হাত ও বাম পা একসাথে সোজা করুন।<br>৩. তারপর উল্টো হাত ও পা।"},
+"Reverse Snow Angel":{en:"<b>How To Do:</b><br>1. Lie on stomach, arms at sides.<br>2. Move arms like snow angel.<br>3. Works back and shoulders.",bn:"<b>কীভাবে করবেন:</b><br>১. পেটে শুয়ে হাত পাশে রাখুন।<br>২. হাত দিয়ে স্নো অ্যাঞ্জেলের মতো ঘোরান।<br>৩. পিঠে ও কাঁধে লাগবে।"},
+"Burpees":{en:"<b>How To Do:</b><br>1. Stand, squat down, hands on floor.<br>2. Jump feet back to push-up position, then forward.<br>3. Stand and jump up.",bn:"<b>কীভাবে করবেন:</b><br>১. দাঁড়ান, নিচে বসে হাত মাটিতে রাখুন।<br>২. পা পেছনে দিয়ে পুশ আপ পজিশনে যান, আবার পা সামনে আনুন।<br>৩. উঠে জোরে লাফ দিন।"},
+"Fire Hydrants":{en:"<b>How To Do:</b><br>1. On hands and knees.<br>2. Lift one bent leg out to side.<br>3. Switch legs.",bn:"<b>কীভাবে করবেন:</b><br>১. হাত ও হাঁটু মাটিতে রাখুন।<br>২. এক পা পাশে উপরে তুলুন, কুকুরের মতো।<br>৩. পা বদলান।"},
+"Skater Jumps":{en:"<b>How To Do:</b><br>1. Jump to right, left leg behind.<br>2. Then jump to left.<br>3. Side to side like a skater.",bn:"<b>কীভাবে করবেন:</b><br>১. ডান দিকে লাফ দিন, বাম পা পেছনে।<br>২. তারপর বাম দিকে লাফ দিন।<br>৩. স্কেটারের মতো পাশাপাশি লাফ দিন।"},
+"Child's Pose":{en:"<b>How To Do:</b><br>1. Kneel, arms extended forward.<br>2. Forehead on floor.<br>3. Relax body for 30 seconds.",bn:"<b>কীভাবে করবেন:</b><br>১. হাঁটু মুড়ে বসুন, হাত সামনে বাড়িয়ে দিন।<br>২. কপাল মাটিতে লাগান।<br>৩. শরীর শিথিল করে ৩০ সেকেন্ড থাকুন।"},
+"Downward Dog":{en:"<b>How To Do:</b><br>1. Hands and feet on floor, hips up, V shape.<br>2. Legs straight, try to touch heels to floor.<br>3. Hold 30 seconds.",bn:"<b>কীভাবে করবেন:</b><br>১. হাত ও পা মাটিতে রাখুন, কোমর উপরে তুলুন, V আকৃতি।<br>২. পা সোজা রাখুন, গোড়ালি মাটিতে লাগানোর চেষ্টা করুন।<br>৩. ৩০ সেকেন্ড ধরে রাখুন।"},
+"Warrior Pose":{en:"<b>How To Do:</b><br>1. Big step forward, like lunge.<br>2. Arms up, chest open.<br>3. Hold 30 seconds, switch legs.",bn:"<b>কীভাবে করবেন:</b><br>১. এক পা সামনে বড় করে বাড়ান, লাঞ্জের মতো।<br>২. হাত উপরে তুলুন, বুক খুলুন।<br>৩. ৩০ সেকেন্ড, পা বদলান।"},
+"Tree Pose":{en:"<b>How To Do:</b><br>1. Stand on one leg.<br>2. Other foot on inner thigh.<br>3. Hands together up, keep balance.",bn:"<b>কীভাবে করবেন:</b><br>১. এক পায়ে দাঁড়ান।<br>২. অন্য পায়ের তলা অন্য পায়ের উরুর উপরে রাখুন।<br>৩. হাত একসাথে উপরে, ভারসাম্য রাখুন।"},
+};
+function ex(n,img,howKey,reps){return{name:n,img:img,how:howKey,reps:reps}}
+const fullBody=[ex("Jumping Jacks",L.jumping,"Jumping Jacks","30"),ex("Push Ups",L.pushup,"Push Ups","12"),ex("Squats",L.squat,"Squats","15"),ex("Plank",L.plank,"Plank","30"),ex("Lunges",L.lunge,"Lunges","12"),ex("Mountain Climbers",L.mountain,"Mountain Climbers","30"),ex("Crunches",L.crunch,"Crunches","15"),ex("High Knees",L.highknee,"High Knees","30")];
+const chest=[ex("Wide Push Ups",L.wide,"Wide Push Ups","12"),ex("Diamond Push Ups",L.diamond,"Diamond Push Ups","10"),ex("Incline Push Ups",L.incline,"Incline Push Ups","12"),ex("Decline Push Ups",L.decline,"Decline Push Ups","10"),ex("Knee Push Ups",L.knee,"Knee Push Ups","12"),ex("Chest Fly Floor",L.fly,"Chest Fly Floor","15"),ex("Plank Shoulder Tap",L.tap,"Plank Shoulder Tap","30"),ex("Cobra Stretch",L.cobra,"Cobra Stretch","30")];
+const abs=[ex("Crunches",L.crunch,"Crunches","15"),ex("Bicycle Crunches",L.bicycle,"Bicycle Crunches","15"),ex("Leg Raises",L.legraise,"Leg Raises","12"),ex("Plank",L.plank,"Plank","30"),ex("Side Plank",L.sideplank,"Side Plank","30"),ex("Russian Twist",L.russian,"Russian Twist","20"),ex("Heel Touch",L.heel,"Heel Touch","20"),ex("Mountain Climbers",L.mountain,"Mountain Climbers","30")];
+const legs=[ex("Squats",L.squat,"Squats","15"),ex("Lunges",L.lunge,"Lunges","12"),ex("Glute Bridge",L.glute,"Glute Bridge","15"),ex("Wall Sit",L.wallsit,"Wall Sit","30"),ex("Calf Raises",L.calf,"Calf Raises","20"),ex("Donkey Kicks",L.donkey,"Donkey Kicks","15"),ex("Side Leg Raise",L.sideleg,"Side Leg Raise","15"),ex("Jump Squats",L.jumpsquat,"Jump Squats","12")];
+const arms=[ex("Push Ups",L.pushup,"Push Ups","12"),ex("Diamond Push Ups",L.diamond,"Diamond Push Ups","10"),ex("Tricep Dips",L.tricep,"Tricep Dips","12"),ex("Arm Circles",L.armcircle,"Arm Circles","30"),ex("Plank Shoulder Tap",L.tap,"Plank Shoulder Tap","30"),ex("Inchworm",L.inchworm,"Inchworm","10"),ex("Superman",L.superman,"Superman","12"),ex("Knee Push Ups",L.knee,"Knee Push Ups","12")];
+const shoulderBack=[ex("Superman",L.superman,"Superman","12"),ex("Cobra Stretch",L.cobra,"Cobra Stretch","30"),ex("Plank Shoulder Tap",L.tap,"Plank Shoulder Tap","30"),ex("Arm Circles",L.armcircle,"Arm Circles","30"),ex("Push Ups",L.pushup,"Push Ups","12"),ex("Cat Cow",L.catcow,"Cat Cow","30"),ex("Bird Dog",L.birddog,"Bird Dog","12"),ex("Reverse Snow Angel",L.snowangel,"Reverse Snow Angel","12")];
+const bellyFat=[ex("Jumping Jacks",L.jumping,"Jumping Jacks","30"),ex("Mountain Climbers",L.mountain,"Mountain Climbers","30"),ex("High Knees",L.highknee,"High Knees","30"),ex("Crunches",L.crunch,"Crunches","15"),ex("Bicycle Crunches",L.bicycle,"Bicycle Crunches","15"),ex("Leg Raises",L.legraise,"Leg Raises","12"),ex("Plank",L.plank,"Plank","30"),ex("Burpees",L.burpees,"Burpees","10")];
+const butt=[ex("Squats",L.squat,"Squats","15"),ex("Glute Bridge",L.glute,"Glute Bridge","15"),ex("Donkey Kicks",L.donkey,"Donkey Kicks","15"),ex("Side Leg Raise",L.sideleg,"Side Leg Raise","15"),ex("Lunges",L.lunge,"Lunges","12"),ex("Jump Squats",L.jumpsquat,"Jump Squats","12"),ex("Wall Sit",L.wallsit,"Wall Sit","30"),ex("Fire Hydrants",L.firehydrant,"Fire Hydrants","15")];
+const hiit=[ex("Jumping Jacks",L.jumping,"Jumping Jacks","30"),ex("Burpees",L.burpees,"Burpees","10"),ex("High Knees",L.highknee,"High Knees","30"),ex("Mountain Climbers",L.mountain,"Mountain Climbers","30"),ex("Jump Squats",L.jumpsquat,"Jump Squats","12"),ex("Push Ups",L.pushup,"Push Ups","12"),ex("Plank",L.plank,"Plank","30"),ex("Skater Jumps",L.skater,"Skater Jumps","30")];
+const yoga=[ex("Cobra Stretch",L.cobra,"Cobra Stretch","30"),ex("Cat Cow",L.catcow,"Cat Cow","30"),ex("Superman",L.superman,"Superman","30"),ex("Bird Dog",L.birddog,"Bird Dog","12"),ex("Child's Pose",L.child,"Child's Pose","30"),ex("Downward Dog",L.downward,"Downward Dog","30"),ex("Warrior Pose",L.warrior,"Warrior Pose","30"),ex("Tree Pose",L.tree,"Tree Pose","30")];
+const warmUp=[ex("Jumping Jacks",L.jumping,"Jumping Jacks","30"),ex("Arm Circles",L.armcircle,"Arm Circles","30"),ex("Inchworm",L.inchworm,"Inchworm","10"),ex("Cat Cow",L.catcow,"Cat Cow","30"),ex("High Knees",L.highknee,"High Knees","30"),ex("Squats",L.squat,"Squats","15"),ex("Lunges",L.lunge,"Lunges","12"),ex("Cobra Stretch",L.cobra,"Cobra Stretch","30")];
+const loseWeight=[ex("Jumping Jacks",L.jumping,"Jumping Jacks","30"),ex("Burpees",L.burpees,"Burpees","10"),ex("Mountain Climbers",L.mountain,"Mountain Climbers","30"),ex("High Knees",L.highknee,"High Knees","30"),ex("Squats",L.squat,"Squats","15"),ex("Push Ups",L.pushup,"Push Ups","12"),ex("Plank",L.plank,"Plank","30"),ex("Skater Jumps",L.skater,"Skater Jumps","30")];
+let exercises=fullBody;
+const workouts=[
+{name:"Full Body Workout",time:"15",ex:"8",kcal:"120",level:"Beginner",img:L.jumping,list:fullBody},
+{name:"Chest Workout",time:"10",ex:"8",kcal:"90",level:"Beginner",img:L.wide,list:chest},
+{name:"Abs - 6 Pack",time:"12",ex:"8",kcal:"110",level:"Intermediate",img:L.crunch,list:abs},
+{name:"Legs Workout",time:"14",ex:"8",kcal:"130",level:"Beginner",img:L.squat,list:legs},
+{name:"Arms Workout",time:"8",ex:"8",kcal:"70",level:"Beginner",img:L.pushup,list:arms},
+{name:"Shoulder & Back",time:"11",ex:"8",kcal:"95",level:"Intermediate",img:L.superman,list:shoulderBack},
+{name:"Lose Belly Fat",time:"16",ex:"8",kcal:"150",level:"Intermediate",img:L.mountain,list:bellyFat},
+{name:"Butt - Glutes",time:"10",ex:"8",kcal:"85",level:"Beginner",img:L.glute,list:butt},
+{name:"HIIT Fat Burn",time:"18",ex:"8",kcal:"180",level:"Advanced",img:L.highknee,list:hiit},
+{name:"Stretching & Yoga",time:"12",ex:"8",kcal:"60",level:"All Levels",img:L.cobra,list:yoga},
+{name:"Warm Up",time:"5",ex:"8",kcal:"35",level:"All Levels",img:L.jumping,list:warmUp},
+{name:"Lose Weight Challenge",time:"20",ex:"8",kcal:"200",level:"Intermediate",img:L.highknee,list:loseWeight},
+];
+function setLang(l){LANG=l;document.body.classList.toggle('bn',l==='bn');document.getElementById('btnEn').classList.toggle('active',l==='en');document.getElementById('btnBn').classList.toggle('active',l==='bn');document.querySelectorAll('[data-t]').forEach(el=>{let k=el.getAttribute('data-t');if(T[l][k]) el.innerText=T[l][k]});document.getElementById('bannerTitle').innerHTML=T[l].bannerTitle;document.getElementById('bannerSub').innerText=T[l].bannerSub;document.getElementById('bannerBtn').innerText=T[l].bannerBtn;renderGrid();if(!document.getElementById('playerPage').classList.contains('hidden')) showEx(true);}
+function renderGrid(){document.getElementById('workoutGrid').innerHTML=workouts.map((w,i)=>{let nm=WORKOUT_NAMES[w.name][LANG];let lv=LEVEL[w.level][LANG];let unitMin=LANG==='bn'?" মিনিট":" Min";let unitEx=LANG==='bn'?" টি ব্যায়াম":" Exercises";let unitKcal=LANG==='bn'?" ক্যালরি":" Kcal";return `<div class="card" onclick="openWorkout(${i})"><img src="${w.img}"><div class="card-body"><h4>${nm}</h4><p>${w.time}${unitMin} • ${w.ex}${unitEx} • ${w.kcal}${unitKcal}</p><span class="tag">${lv}</span> <span class="tag green">FREE</span></div></div>`}).join('')}
+let curEx=0,timeLeft=30,timerInt=null,paused=false,currentWorkout=null;
+function openWorkout(i){currentWorkout=workouts[i];exercises=workouts[i].list;document.getElementById('homePage').classList.add('hidden');document.getElementById('playerPage').classList.add('hidden');document.getElementById('detailPage').classList.remove('hidden');let w=workouts[i];document.getElementById('detailImg').src=w.img;document.getElementById('detailTitle').innerText=WORKOUT_NAMES[w.name][LANG];let meta=LANG==='bn'?`${w.time} মিনিট • ${w.ex} টি ব্যায়াম • ${w.kcal} ক্যালরি • ফ্রি`:`${w.time} Min • ${w.ex} Exercises • ${w.kcal} Kcal • FREE`;document.getElementById('detailMeta').innerText=meta;document.getElementById('exList').innerHTML=exercises.map(e=>`<div class="ex-item"><img class="ex-img" src="${e.img}"><div><b>${e.name}</b><br><small>${e.reps} ${LANG==='bn'?'সেকেন্ড / বার':'Sec / Reps'} • FREE</small></div><span style="margin-left:auto;color:#2D5BFF">▶</span></div>`).join('');window.scrollTo(0,0)}
+function goHome(){document.getElementById('homePage').classList.remove('hidden');document.getElementById('detailPage').classList.add('hidden');document.getElementById('playerPage').classList.add('hidden');clearInterval(timerInt)}
+function startPlayer(){curEx=0;document.getElementById('detailPage').classList.add('hidden');document.getElementById('playerPage').classList.remove('hidden');showEx()}
+function showEx(keepTime){let e=exercises[curEx];document.getElementById('playerImg').src=e.img;document.getElementById('playerName').innerText=e.name;document.getElementById('playerReps').innerText=e.reps+(LANG==='bn'?' সেকেন্ড / বার':' Sec / Reps')+" • FREE";document.getElementById('howBox').innerHTML=HOW[e.how][LANG];document.getElementById('playerCount').innerText=(curEx+1)+" / "+exercises.length;document.getElementById('progFill').style.width=((curEx+1)/exercises.length*100)+"%";if(!keepTime){timeLeft=30;paused=false;document.getElementById('pauseBtn').innerText=T[LANG].pause;clearInterval(timerInt);timerInt=setInterval(()=>{if(!paused){timeLeft--;document.getElementById('timerText').innerText=timeLeft;if(timeLeft<=0){nextEx()}}},1000)}}
+function togglePause(){paused=!paused;document.getElementById('pauseBtn').innerText=paused?T[LANG].resume:T[LANG].pause}
+function nextEx(){if(curEx<exercises.length-1){curEx++;showEx()}else{clearInterval(timerInt);alert(LANG==='bn'?"🎉 দারুণ! ওয়ার্কআউট শেষ!":"🎉 Great Job! Workout Complete!");goHome()}}
+function prevEx(){if(curEx>0){curEx--;showEx()}}
+function calcBMI(){let w=parseFloat(document.getElementById('w').value);let h=parseFloat(document.getElementById('h').value)/100;if(!w||!h){document.getElementById('bmiRes').innerText=LANG==='bn'?"ওজন এবং উচ্চতা দিন":"Please enter weight and height";return}let bmi=(w/(h*h)).toFixed(1);let s="";if(LANG==='bn'){s=bmi<18.5?"কম ওজন":bmi<25?"স্বাভাবিক - পারফেক্ট!":bmi<30?"বেশি ওজন":"স্থূলতা";document.getElementById('bmiRes').innerText="আপনার বিএমআই: "+bmi+" - "+s}else{s=bmi<18.5?"Underweight":bmi<25?"Normal - Perfect!":bmi<30?"Overweight":"Obese";document.getElementById('bmiRes').innerText="Your BMI: "+bmi+" - "+s}}
+renderGrid();
+</script>
+</body>
+</html>
